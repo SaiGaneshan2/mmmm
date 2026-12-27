@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "FactGuard AI",
+  "version": "0.1.0",
+  "description": "Adds a minimal Improve button next to ChatGPT's Send button to send the current draft prompt to a local FactGuard backend.",
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
